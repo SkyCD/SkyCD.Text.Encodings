@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SkyCD.Text.Encodings/SkyCD.Text.Encodings.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SkyCD.Text.Encodings.Tests/SkyCD.Text.Encodings.Tests.csproj" />
+  </Folder>
+</Solution>
