@@ -1,3 +1,6 @@
+using System;
+using System.Text;
+
 namespace SkyCD.Text.Encodings;
 
 /// <summary>
@@ -13,11 +16,26 @@ namespace SkyCD.Text.Encodings;
 /// </remarks>
 public static class LegacyEncoding
 {
+    private static readonly UTF8Encoding StrictUtf8 = new(false, true);
+
     static LegacyEncoding()
     {
         System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
         Windows1252 = Get(1252);
         StrictWindows1252 = GetStrict(1252);
+    }
+
+    /// <summary>Decodes valid UTF-8, or decodes the entire input as Latin-1 if UTF-8 decoding fails.</summary>
+    public static string DecodeUtf8OrLatin1(ReadOnlySpan<byte> bytes)
+    {
+        try
+        {
+            return StrictUtf8.GetString(bytes);
+        }
+        catch (DecoderFallbackException)
+        {
+            return System.Text.Encoding.Latin1.GetString(bytes);
+        }
     }
 
     /// <summary>Returns the code page with the default replacement fallbacks.</summary>
