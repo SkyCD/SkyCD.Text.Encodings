@@ -7,6 +7,17 @@ namespace SkyCD.Text.Encodings.Tests;
 public sealed class LegacyEncodingTests
 {
     [Theory]
+    [InlineData("", "")]
+    [InlineData("C3A900", "é\0")]
+    [InlineData("C3A9E9", "Ã©é")]
+    [InlineData("80", "\u0080")]
+    [InlineData("EFBBBF41", "\uFEFFA")]
+    public void DecodeUtf8OrLatin1PreservesBytesAndFallsBackForTheEntireField(string hex, string expected)
+    {
+        Assert.Equal(expected, LegacyEncoding.DecodeUtf8OrLatin1(Convert.FromHexString(hex)));
+    }
+
+    [Theory]
     [InlineData("EFBBBF41", "utf-8")]
     [InlineData("FFFE4100", "utf-16le")]
     [InlineData("FEFF0041", "utf-16be")]
