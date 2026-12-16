@@ -105,8 +105,6 @@ Both jobs run on a single `ubuntu-latest` runner, so there is no operating syste
 - Run `dotnet format --verify-no-changes` from the repository root before committing, as CI does.
 - A new NuGet dependency has to pass the SkyCD license gate, which rejects GPL, LGPL, AGPL, SSPL-1.0 and CC-BY-NC: <https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md>.
 
-License: BSD 2-clause, the terms in `LICENSE`, copyright 2004 MekDrop.
-
 ## Third-party licenses
 
 | Component | Role here | License | Upstream |
