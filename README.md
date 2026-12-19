@@ -98,7 +98,7 @@ test "$GITHUB_REF_NAME" = "v$(dotnet msbuild src/SkyCD.Text.Encodings -getProper
 
 Both jobs run on a single `ubuntu-latest` runner, so there is no operating system matrix. CI installs the .NET SDK version it pins through `actions/setup-dotnet@v6`; the repository has no `global.json`. On a tag push the `.nupkg` is uploaded as an artifact and a second job publishes it to `https://nuget.pkg.github.com/SkyCD/index.json` with the workflow's `GITHUB_TOKEN`.
 
-`tests/SkyCD.Text.Encodings.Tests` uses xUnit 2.9.3 with `Microsoft.NET.Test.Sdk` 18.0.1 and holds six test methods, three `[Fact]` and three `[Theory]` with thirteen `[InlineData]` rows, over marked payloads, unmarked UTF-16, empty input, invalid UTF-8, and the Windows-1252 fallback choice. `Directory.Build.props` enables nullable reference types, fixes the single target framework for every project, and turns on lock-file restore against the committed `packages.lock.json` files, which resolve `UTF.Unknown` 2.8.0 as the library project's only dependency; it does not enable `ImplicitUsings` or treat warnings as errors, and this workflow has no license, SBOM, or vulnerability gate.
+`tests/SkyCD.Text.Encodings.Tests` uses xUnit 2.9.3 with `Microsoft.NET.Test.Sdk` 18.0.1 and holds six test methods, three `[Fact]` and three `[Theory]` with thirteen `[InlineData]` rows, over marked payloads, unmarked UTF-16, empty input, invalid UTF-8, and the Windows-1252 fallback choice. `Directory.Build.props` enables nullable reference types, fixes the single target framework for every project, and turns on lock-file restore against the committed `packages.lock.json` files, which resolve `UTF.Unknown` 2.8.0 as the library project's only dependency; it does not enable `ImplicitUsings` or treat warnings as errors, and this workflow has no SBOM or vulnerability gate.
 
 ## Contributing
 
@@ -107,7 +107,6 @@ Both jobs run on a single `ubuntu-latest` runner, so there is no operating syste
 - Commit messages begin with the issue number in brackets, for example `[2] Share UTF-8 decoding with a Latin-1 fallback`.
 - Pull requests target `main`, start with `Fixes #<issue-number>: <issue title>`, and list the commands from Testing & Quality that you ran.
 - Run `dotnet format --verify-no-changes` from the repository root before committing, as CI does.
-- A new NuGet dependency has to pass the SkyCD license gate, which rejects GPL, LGPL, AGPL, SSPL-1.0 and CC-BY-NC: <https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md>.
 
 ## Third-party licenses
 
