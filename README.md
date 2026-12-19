@@ -76,7 +76,11 @@ string field = LegacyEncoding.DecodeUtf8OrLatin1([0xC3, 0xA9, 0xE9]); // valid U
 string lone = LegacyEncoding.DecodeUtf8OrLatin1([0xE9]);              // not UTF-8, so Latin-1: "é"
 ```
 
-`Detect` returns null for empty input and whenever the platform cannot provide the code page it named, because `System.Text.Encoding.GetEncoding` raises `ArgumentException` there and the detector swallows it. A byte order mark is authoritative and reported with confidence `1`; a content guess carries the detector's confidence and is normalised, since ASCII is reported as UTF-8 and ISO-8859-1 and ISO-8859-9 as Windows-1252. `DetectedEncoding.Decode` skips a leading byte order mark and throws `DecoderFallbackException` on bytes that do not match the detected encoding, while `DecodeUtf8OrLatin1` keeps a leading mark as U+FEFF and applies its Latin-1 fallback to the whole field rather than to the offending characters. Detection is a language model, not a format check: it does not guarantee the code page a file was really saved in, only that the payload decodes under the reported one without replacement characters. Three types are public, `LegacyEncodingDetector`, `DetectedEncoding` and `LegacyEncoding`, and the byte order mark table `ByteOrderMark` stays `internal` behind the first of them. Any call through `LegacyEncoding` registers `CodePagesEncodingProvider` for the process, so a caller does not register it before asking for a legacy code page.
+- `Detect` returns `null` for empty input and whenever the platform cannot provide the code page it named, because `System.Text.Encoding.GetEncoding` raises `ArgumentException` there and the detector swallows it.
+- A byte order mark is authoritative and reported with confidence `1`; a content guess carries the detector's confidence and is normalised, since ASCII is reported as UTF-8 and ISO-8859-1 and ISO-8859-9 as Windows-1252.
+- `DetectedEncoding.Decode` skips a leading byte order mark and throws `DecoderFallbackException` on bytes that do not match the detected encoding, while `DecodeUtf8OrLatin1` keeps a leading mark as U+FEFF and applies its Latin-1 fallback to the whole field rather than to the offending characters.
+- Detection is a language model, not a format check: it does not guarantee the code page a file was really saved in, only that the payload decodes under the reported one without replacement characters.
+- Any call through `LegacyEncoding` registers `CodePagesEncodingProvider` for the process, so a caller does not register it before asking for a legacy code page.
 
 ## Testing & Quality
 
