@@ -16,16 +16,13 @@ Catalog files written in the 1990s and 2000s were saved in whatever regional cod
 
 ## Installation
 
-### From the SkyCD NuGet feed
+### From NuGet.org
 
-Tagged versions are published to the SkyCD GitHub Packages feed under the source name `skycd`. GitHub Packages asks for a token with the `read:packages` scope even for public packages, so supply one when adding the source.
+The package is published to [NuGet.org](https://www.nuget.org/packages/SkyCD.Text.Encodings) through Trusted Publishing.
 
-```powershell
-dotnet nuget add source https://nuget.pkg.github.com/SkyCD/index.json --name skycd
-dotnet add package SkyCD.Text.Encodings --version 1.1.0
+```sh
+dotnet add package SkyCD.Text.Encodings --version 1.1.1
 ```
-
-When the consuming repository uses `<packageSourceMapping>`, add a `SkyCD.Text.Encodings` pattern to the `skycd` source, otherwise restore looks the identifier up on nuget.org first and fails.
 
 ### From source
 
@@ -96,7 +93,7 @@ dotnet pack src/SkyCD.Text.Encodings -c Release --no-restore -o artifacts
 test "$GITHUB_REF_NAME" = "v$(dotnet msbuild src/SkyCD.Text.Encodings -getProperty:PackageVersion)"
 ```
 
-Both jobs run on a single `ubuntu-latest` runner, so there is no operating system matrix. CI installs the .NET SDK version it pins through `actions/setup-dotnet@v6`; the repository has no `global.json`. On a tag push the `.nupkg` is uploaded as an artifact and a second job publishes it to `https://nuget.pkg.github.com/SkyCD/index.json` with the workflow's `GITHUB_TOKEN`.
+The package job runs on Linux, Windows and macOS ARM64. CI installs the .NET SDK version it pins through `actions/setup-dotnet@v6`; the repository has no `global.json`. On a tag push the `.nupkg` is uploaded as an artifact and a second job publishes it to NuGet.org using Trusted Publishing.
 
 `tests/SkyCD.Text.Encodings.Tests` uses xUnit 2.9.3 with `Microsoft.NET.Test.Sdk` 18.0.1 and holds six test methods, three `[Fact]` and three `[Theory]` with thirteen `[InlineData]` rows, over marked payloads, unmarked UTF-16, empty input, invalid UTF-8, and the Windows-1252 fallback choice. `Directory.Build.props` enables nullable reference types, fixes the single target framework for every project, and turns on lock-file restore against the committed `packages.lock.json` files, which resolve `UTF.Unknown` 2.8.0 as the library project's only dependency; it does not enable `ImplicitUsings` or treat warnings as errors, and this workflow has no SBOM or vulnerability gate.
 
