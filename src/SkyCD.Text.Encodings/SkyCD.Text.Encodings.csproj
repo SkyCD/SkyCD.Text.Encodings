@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>1.1.1</Version>
+    <Version>1.1.2</Version>
     <Authors>SkyCD contributors</Authors>
     <PackageTags>encoding;charset;unicode;text;codepage;encoding-detection;decoding;legacy</PackageTags>
     <PackageIcon>package-icon.png</PackageIcon>
